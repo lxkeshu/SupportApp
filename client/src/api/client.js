@@ -32,9 +32,14 @@ async function ensureCsrfToken() {
   const res = await fetch(`${API_BASE}/api/auth/csrf`, {
     method: 'GET',
     credentials: 'include',
+    cache: 'no-store',
   });
   if (!res.ok) {
-    throw new ApiError('Failed to initialize security token.', res.status, 'CSRF_INIT_FAILED');
+    throw new ApiError(
+      `Failed to initialize security token (${res.status}).`,
+      res.status,
+      'CSRF_INIT_FAILED'
+    );
   }
   const data = await res.json();
   cachedCsrfToken = data.csrfToken;
